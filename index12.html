@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Life Duration: how long do we live?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>A long life is about 4,000 weeks.</h1>
+    <p class="lede">Every square below is one week. Enter your birth date to see how many you have lived, and adjust the lifespan to see how many might be left.</p>
+
+    <div class="tool">
+      <label>Birth date
+        <input type="date" id="birth" value="1995-06-15" max="">
+      </label>
+      <label>Expected lifespan: <output id="ageOut">80 years</output>
+        <input type="range" id="span" min="50" max="100" value="80" aria-label="Expected lifespan in years">
+      </label>
+    </div>
+
+    <div class="readout" aria-live="polite">
+      <div><b id="rLived">0</b><span>weeks lived</span></div>
+      <div><b id="rLeft">0</b><span>weeks left at this lifespan</span></div>
+      <div><b id="rPct">0%</b><span>of the way through</span></div>
+    </div>
+
+    <div class="weeks intro" id="weeks" role="img" aria-label="Grid of weeks in a life, 52 weeks per row, one row per year of age"></div>
+    <div class="legend">
+      <span class="a">Lived</span>
+      <span class="b">This week</span>
+      <span class="c">Still ahead</span>
+      <span class="d">Beyond the lifespan you chose</span>
+    </div>
+  </header>
+
+  <section id="history">
+    <h2>We live twice as long as our great-grandparents did.</h2>
+    <p>Global average life expectancy at birth was around 32 years in 1900. Today it is in the low 70s. Most of that gain did not come from old people living longer. It came from fewer babies and children dying.</p>
+
+    <div class="chartbox">
+      <svg id="chart" viewBox="0 0 720 340" role="img" aria-label="Line chart: global life expectancy at birth rising from about 32 years in 1900 to about 73 years in 2023, with a small dip around 2021"></svg>
+    </div>
+    <p class="note">Global average life expectancy at birth, rounded. Values before 1950 are rough estimates. The dip around 2021 reflects excess deaths during the COVID-19 pandemic.</p>
+  </section>
+
+  <section id="meaning">
+    <h2>Life expectancy is not the same as lifespan.</h2>
+    <div class="split">
+      <div>
+        <h3>Life expectancy</h3>
+        <p>An average. It estimates how many years a baby born today would live if current death rates stayed the same. A population with many early deaths has a low average even when its oldest members reach 80 or 90.</p>
+      </div>
+      <div>
+        <h3>Maximum lifespan</h3>
+        <p>The upper limit for the species. The longest verified human life is Jeanne Calment's, who died in 1997 at 122 years and 164 days. Despite big gains in average life expectancy, that record has not been broken.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="drivers">
+    <h2>What moves the number.</h2>
+    <div class="drivers">
+      <div><h3>Child survival</h3><p>A death at age one removes decades from the average, so falling infant and child mortality is the largest single reason life expectancy has climbed.</p></div>
+      <div><h3>Clean water and sanitation</h3><p>Safe drinking water and sewage systems cut deaths from cholera, typhoid and other infectious disease long before modern medicine caught up.</p></div>
+      <div><h3>Vaccines and antibiotics</h3><p>Smallpox is gone, polio is nearly gone, and infections that once killed routinely are now treatable.</p></div>
+      <div><h3>Tobacco and chronic disease</h3><p>In wealthier countries, smoking, blood pressure, diet and inactivity now shape how long adults live. Heart disease and cancer are the main causes of death.</p></div>
+      <div><h3>Sleep, movement, company</h3><p>Large studies link regular activity, enough sleep and strong social ties with longer lives. These are associations, but they are consistent across many populations.</p></div>
+      <div><h3>Where you are born</h3><p>Countries at the top of the ranking sit above 84 years. Those at the bottom are in the low 50s. That is a gap of roughly 30 years.</p></div>
+    </div>
+  </section>
+
+  <section id="animals">
+    <h2>Other lives run on other clocks.</h2>
+    <p>Typical maximum lifespans, drawn on a logarithmic scale so a mayfly and a clam can share one chart. Each step to the right is ten times longer.</p>
+    <div class="bars" id="bars"></div>
+    <p class="note" style="margin-top:1rem">Mayfly and housefly figures are for adults. Greenland shark and ocean quahog ages are estimates from tissue dating.</p>
+  </section>
+
+  <footer>
+    <p>Figures are rounded and meant to show scale, not to predict any one person's life. Global estimates follow the broad pattern in United Nations population data. This page is for curiosity and is not medical advice.</p>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
